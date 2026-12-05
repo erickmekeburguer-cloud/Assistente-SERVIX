@@ -5,11 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#1D4ED8">
-<title>Assistente SERVIX | Inteligência que conecta</title>
-
-<link rel="icon" href="https://i.postimg.cc/QxPKh1kx/83fb69c1-108b-4dad-8e00-5b7ead62e1db.png">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
+<title>Assistente SERVIX</title>
 <style>
 :root {
   --blue:#1D4ED8;
@@ -23,799 +19,446 @@
   --pink:#EC4899;
   --ink:#0B1220;
   --muted:#64748B;
-  --bg:#F5F8FF;
-  --white:#fff;
-  --border:#E2E8F0;
+  --bg:#F7F9FC;
 }
-
-* {
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
-}
-
-body {
-  font-family:'Plus Jakarta Sans',sans-serif;
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:Arial,sans-serif;
   background:var(--bg);
   color:var(--ink);
   min-height:100vh;
-}
-
-button,input,textarea {
-  font:inherit;
-}
-
-button {
-  cursor:pointer;
-  border:0;
-}
-
-.app {
-  min-height:100vh;
   display:flex;
 }
-
-/* MENU LATERAL */
-
-.sidebar {
-  width:270px;
+.sidebar{
+  width:260px;
   background:#fff;
-  border-right:1px solid var(--border);
+  border-right:1px solid #e2e8f0;
   padding:25px 18px;
   display:flex;
   flex-direction:column;
-  flex-shrink:0;
+  gap:25px;
 }
-
-.brand {
+.brand{
   display:flex;
   align-items:center;
   gap:12px;
-  padding:5px 8px 28px;
-}
-
-.brand img {
-  width:45px;
-  height:45px;
-  object-fit:contain;
-}
-
-.brand strong {
-  font-size:22px;
+  font-size:23px;
   font-weight:800;
-  letter-spacing:-1px;
-}
-
-.brand strong span {
   color:var(--blue);
 }
-
-.new-chat {
-  width:100%;
-  padding:14px;
-  border-radius:13px;
-  background:linear-gradient(135deg,var(--blue),var(--blue-dark));
+.brand img{width:43px;height:43px;object-fit:contain}
+.new-chat{
+  background:linear-gradient(110deg,var(--blue),var(--purple));
   color:white;
-  font-weight:700;
-  box-shadow:0 8px 20px #1d4ed833;
-  transition:.2s;
+  border:0;
+  padding:14px;
+  border-radius:12px;
+  font-weight:bold;
+  cursor:pointer;
 }
-
-.new-chat:hover {
-  transform:translateY(-2px);
-}
-
-.menu-label {
-  font-size:11px;
-  font-weight:800;
-  color:#94A3B8;
-  text-transform:uppercase;
-  letter-spacing:1px;
-  margin:30px 10px 12px;
-}
-
-.menu-item {
-  display:flex;
-  align-items:center;
-  gap:12px;
-  padding:12px;
-  border-radius:11px;
-  color:#475569;
-  font-size:14px;
-  font-weight:600;
-}
-
-.menu-item.active {
-  background:#EEF3FF;
-  color:var(--blue);
-}
-
-.menu-item:hover {
-  background:#F1F5F9;
-}
-
-.sidebar-bottom {
+.sidebar-info{
   margin-top:auto;
-  padding-top:20px;
-}
-
-.company-card {
-  padding:16px;
-  border-radius:15px;
-  background:linear-gradient(135deg,#EEF3FF,#F0FDF4);
-  border:1px solid #DBEAFE;
-}
-
-.company-card strong {
+  background:#eff6ff;
+  padding:15px;
+  border-radius:13px;
   font-size:13px;
+  color:#334155;
+  line-height:1.6;
 }
-
-.company-card p {
-  font-size:11px;
-  color:var(--muted);
-  margin-top:5px;
-}
-
-/* ÁREA PRINCIPAL */
-
-.main {
+main{
   flex:1;
-  min-width:0;
   display:flex;
   flex-direction:column;
-  min-height:100vh;
+  min-width:0;
+  height:100vh;
 }
-
-.topbar {
-  height:75px;
-  background:#ffffffed;
-  backdrop-filter:blur(12px);
-  border-bottom:1px solid var(--border);
+header{
+  background:white;
+  padding:18px 28px;
+  border-bottom:1px solid #e2e8f0;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  padding:0 35px;
 }
-
-.top-title {
-  font-size:15px;
-  font-weight:800;
-}
-
-.status {
-  display:flex;
-  align-items:center;
-  gap:8px;
-  font-size:12px;
+.header-title h1{font-size:20px}
+.header-title p{font-size:13px;color:var(--muted);margin-top:4px}
+.status{
   color:var(--green);
-  font-weight:700;
-}
-
-.status-dot {
-  width:9px;
-  height:9px;
-  border-radius:50%;
-  background:var(--green);
-  box-shadow:0 0 0 4px #16a34a18;
-}
-
-.profile {
-  width:38px;
-  height:38px;
-  display:grid;
-  place-items:center;
-  border-radius:50%;
-  background:linear-gradient(135deg,var(--blue),var(--purple));
-  color:white;
-  font-weight:800;
-}
-
-/* CONVERSA */
-
-.content {
-  width:100%;
-  max-width:1050px;
-  margin:0 auto;
-  padding:35px 25px 25px;
-  display:flex;
-  flex-direction:column;
-  flex:1;
-  min-height:0;
-}
-
-.welcome {
-  text-align:center;
-  padding:35px 10px 25px;
-}
-
-.robot {
-  width:76px;
-  height:76px;
-  margin:0 auto 18px;
-  border-radius:24px;
-  display:grid;
-  place-items:center;
-  font-size:35px;
-  color:white;
-  background:linear-gradient(135deg,var(--blue),var(--cyan),var(--purple));
-  box-shadow:0 15px 35px #1d4ed833;
-  position:relative;
-}
-
-.robot::after {
-  content:"";
-  position:absolute;
-  inset:-5px;
-  border:2px solid transparent;
-  border-radius:28px;
-  background:linear-gradient(135deg,var(--green),var(--yellow),var(--pink)) border-box;
-  -webkit-mask:linear-gradient(#fff 0 0) padding-box,linear-gradient(#fff 0 0);
-  -webkit-mask-composite:xor;
-  mask-composite:exclude;
-}
-
-.welcome h1 {
-  font-size:clamp(25px,4vw,37px);
-  font-weight:800;
-  letter-spacing:-1.5px;
-  margin-bottom:12px;
-}
-
-.gradient-text {
-  background:linear-gradient(90deg,var(--blue),var(--purple),var(--pink),var(--orange));
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
-}
-
-.welcome p {
-  color:var(--muted);
-  font-size:14px;
-  max-width:550px;
-  margin:0 auto;
-  line-height:1.8;
-}
-
-.suggestions {
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:13px;
-  max-width:720px;
-  width:100%;
-  margin:20px auto 30px;
-}
-
-.suggestion {
-  text-align:left;
-  padding:17px;
-  background:white;
-  border:1px solid var(--border);
-  border-radius:16px;
-  transition:.2s;
-  color:var(--ink);
-}
-
-.suggestion:hover {
-  border-color:var(--blue);
-  transform:translateY(-3px);
-  box-shadow:0 10px 25px #1d4ed810;
-}
-
-.suggestion .emoji {
-  font-size:22px;
-  display:block;
-  margin-bottom:9px;
-}
-
-.suggestion strong {
   font-size:13px;
-  display:block;
-  margin-bottom:5px;
+  font-weight:bold;
 }
-
-.suggestion small {
-  font-size:11px;
-  color:var(--muted);
-}
-
-/* MENSAGENS */
-
-.messages {
+.chat-area{
   flex:1;
   overflow-y:auto;
-  display:flex;
-  flex-direction:column;
-  gap:20px;
-  padding:10px 5px 25px;
-  scroll-behavior:smooth;
+  padding:35px 20px;
 }
-
-.message {
-  display:flex;
-  gap:11px;
-  max-width:85%;
-  animation:appear .25s ease;
+.chat-content{
+  max-width:850px;
+  margin:auto;
 }
-
-@keyframes appear {
-  from {opacity:0;transform:translateY(8px)}
-  to {opacity:1;transform:translateY(0)}
+.welcome{
+  text-align:center;
+  padding:45px 15px 30px;
 }
-
-.message.user {
-  align-self:flex-end;
-  flex-direction:row-reverse;
-}
-
-.avatar {
-  width:34px;
-  height:34px;
-  flex-shrink:0;
+.welcome-icon{
+  width:75px;height:75px;
+  margin:0 auto 20px;
   display:grid;
   place-items:center;
-  border-radius:11px;
   color:white;
-  font-size:15px;
-  background:linear-gradient(135deg,var(--blue),var(--cyan));
+  font-size:35px;
+  border-radius:23px;
+  background:linear-gradient(130deg,var(--blue),var(--cyan),var(--purple),var(--pink));
 }
-
-.user .avatar {
-  background:linear-gradient(135deg,var(--green),var(--cyan));
+.welcome h2{font-size:29px;margin-bottom:12px}
+.welcome h2 span{
+  background:linear-gradient(90deg,var(--blue),var(--purple),var(--pink),var(--orange));
+  -webkit-background-clip:text;
+  color:transparent;
 }
-
-.bubble {
-  padding:14px 17px;
+.welcome p{color:var(--muted);line-height:1.6}
+.suggestions{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  margin-top:25px;
+}
+.suggestion{
+  text-align:left;
   background:white;
-  border:1px solid var(--border);
-  border-radius:5px 17px 17px 17px;
-  font-size:13px;
-  line-height:1.8;
-  overflow-wrap:anywhere;
-  white-space:pre-wrap;
-}
-
-.user .bubble {
-  background:linear-gradient(135deg,var(--blue),var(--blue-dark));
-  color:white;
-  border:0;
-  border-radius:17px 5px 17px 17px;
-}
-
-.typing {
-  color:var(--muted);
-  font-size:12px;
-  padding:12px;
-}
-
-/* CAMPO DE ENVIO */
-
-.composer-area {
-  margin-top:auto;
-  padding-top:15px;
-}
-
-.composer {
-  background:white;
-  border:1.5px solid var(--border);
-  border-radius:19px;
-  padding:10px;
-  display:flex;
-  align-items:flex-end;
-  gap:10px;
-  box-shadow:0 10px 30px #0b122008;
+  border:1px solid #e2e8f0;
+  padding:17px;
+  border-radius:14px;
+  cursor:pointer;
+  color:var(--ink);
   transition:.2s;
 }
-
-.composer:focus-within {
+.suggestion:hover{
   border-color:var(--blue);
-  box-shadow:0 0 0 4px #1d4ed810;
+  transform:translateY(-2px);
 }
-
-.composer textarea {
-  flex:1;
-  border:0;
-  outline:none;
-  resize:none;
-  min-height:42px;
-  max-height:130px;
+.suggestion strong{display:block;margin-bottom:6px}
+.suggestion small{color:var(--muted)}
+.message{
+  display:flex;
+  gap:12px;
+  margin:20px 0;
+  align-items:flex-start;
+}
+.message.user{justify-content:flex-end}
+.avatar{
+  width:36px;height:36px;
+  flex-shrink:0;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  color:white;
+  font-weight:bold;
+  background:linear-gradient(130deg,var(--blue),var(--purple));
+}
+.bubble{
+  max-width:78%;
+  padding:14px 17px;
+  border-radius:16px;
+  background:white;
+  border:1px solid #e2e8f0;
+  line-height:1.6;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+.user .bubble{
+  color:white;
+  background:var(--blue);
+  border-color:var(--blue);
+}
+.typing{color:var(--muted);font-size:13px;padding:10px}
+.composer-area{
+  padding:18px 20px 22px;
+  background:white;
+  border-top:1px solid #e2e8f0;
+}
+.composer{
+  max-width:850px;
+  margin:auto;
+  display:flex;
+  gap:10px;
+  align-items:flex-end;
   padding:10px;
-  font-size:13px;
-  color:var(--ink);
-  background:transparent;
+  border:1px solid #cbd5e1;
+  border-radius:17px;
+  background:#fff;
 }
-
-.composer textarea::placeholder {
-  color:#94A3B8;
+textarea{
+  flex:1;
+  resize:none;
+  border:0;
+  outline:0;
+  padding:10px;
+  font:inherit;
+  max-height:130px;
+  min-height:42px;
 }
-
-.send {
-  width:43px;
-  height:43px;
+.send{
+  width:45px;height:45px;
+  border:0;
   border-radius:13px;
   color:white;
-  font-size:19px;
-  background:linear-gradient(135deg,var(--blue),var(--purple));
-  transition:.2s;
-  flex-shrink:0;
+  background:linear-gradient(120deg,var(--blue),var(--purple));
+  font-size:20px;
+  cursor:pointer;
 }
-
-.send:hover {
-  transform:scale(1.05);
-}
-
-.send:disabled {
-  opacity:.5;
-  cursor:not-allowed;
-}
-
-.disclaimer {
+.send:disabled{opacity:.5;cursor:not-allowed}
+.disclaimer{
   text-align:center;
-  color:#94A3B8;
-  font-size:10px;
-  margin-top:12px;
-  line-height:1.6;
+  font-size:11px;
+  color:var(--muted);
+  margin-top:10px;
 }
-
-.footer-line {
-  height:4px;
-  background:linear-gradient(90deg,var(--blue),var(--cyan),var(--green),var(--yellow),var(--orange),var(--red),var(--pink),var(--purple));
-}
-
-/* RESPONSIVIDADE */
-
-@media(max-width:850px) {
-  .sidebar {
-    display:none;
-  }
-
-  .topbar {
-    padding:0 18px;
-    height:65px;
-  }
-
-  .content {
-    padding:15px 15px 18px;
-  }
-
-  .welcome {
-    padding-top:35px;
-  }
-
-  .message {
-    max-width:95%;
-  }
-}
-
-@media(max-width:520px) {
-  .suggestions {
-    grid-template-columns:1fr;
-    gap:9px;
-  }
-
-  .suggestion {
-    padding:13px;
-  }
-
-  .welcome h1 {
-    font-size:27px;
-  }
-
-  .welcome p {
-    font-size:12px;
-  }
-
-  .robot {
-    width:65px;
-    height:65px;
-  }
-
-  .bubble {
-    font-size:12px;
-    padding:12px;
-  }
+@media(max-width:700px){
+  .sidebar{display:none}
+  header{padding:15px}
+  .chat-area{padding:15px}
+  .welcome{padding-top:30px}
+  .welcome h2{font-size:24px}
+  .suggestions{grid-template-columns:1fr}
+  .bubble{max-width:88%}
+  .composer-area{padding:12px}
 }
 </style>
 </head>
-
 <body>
 
-<div class="app">
+<aside class="sidebar">
+  <div class="brand">
+    <img src="https://i.postimg.cc/QxPKh1kx/83fb69c1-108b-4dad-8e00-5b7ead62e1db.png" alt="SERVIX">
+    SERVIX
+  </div>
 
-  <aside class="sidebar">
+  <button class="new-chat" onclick="newChat()">＋ Nova conversa</button>
 
-    <div class="brand">
-      <img src="https://i.postimg.cc/QxPKh1kx/83fb69c1-108b-4dad-8e00-5b7ead62e1db.png" alt="SERVIX">
-      <strong>SERV<span>IX</span></strong>
+  <div>
+    <strong>Assistente SERVIX</strong>
+    <p style="color:#64748b;font-size:13px;margin-top:8px">
+      Seu assistente inteligente para dúvidas e informações sobre a SERVIX.
+    </p>
+  </div>
+
+  <div class="sidebar-info">
+    <strong>Tecnologia, serviços e soluções</strong>
+    <p>Estamos aqui para ajudar você a encontrar informações e conhecer a SERVIX.</p>
+  </div>
+</aside>
+
+<main>
+  <header>
+    <div class="header-title">
+      <h1>Assistente SERVIX</h1>
+      <p>Inteligência artificial a serviço de você</p>
     </div>
+    <div class="status">● Assistente</div>
+  </header>
 
-    <button class="new-chat" onclick="newChat()">＋ Nova conversa</button>
-
-    <div class="menu-label">Assistente</div>
-
-    <div class="menu-item active">✦ Conversar</div>
-    <div class="menu-item">◷ Histórico de conversas</div>
-    <div class="menu-item">◎ Central de ajuda</div>
-
-    <div class="menu-label">SERVIX</div>
-
-    <div class="menu-item">🏢 Sobre a empresa</div>
-    <div class="menu-item">🛠️ Serviços</div>
-    <div class="menu-item">💻 Tecnologia e IA</div>
-    <div class="menu-item">👥 Equipe</div>
-
-    <div class="sidebar-bottom">
-      <div class="company-card">
-        <strong>✦ Inteligência SERVIX</strong>
-        <p>Tecnologia, serviços e soluções para o seu dia a dia.</p>
-      </div>
-    </div>
-
-  </aside>
-
-  <main class="main">
-
-    <header class="topbar">
-      <div class="top-title">Assistente SERVIX</div>
-
-      <div style="display:flex;align-items:center;gap:18px">
-        <div class="status">
-          <span class="status-dot"></span>
-          <span id="statusText">Assistente disponível</span>
-        </div>
-        <div class="profile">S</div>
-      </div>
-    </header>
-
-    <div class="footer-line"></div>
-
-    <section class="content">
+  <section class="chat-area" id="chatArea">
+    <div class="chat-content" id="chatContent">
 
       <div class="welcome" id="welcome">
-
-        <div class="robot">✦</div>
-
-        <h1>Olá! Como posso <span class="gradient-text">ajudar você?</span></h1>
-
+        <div class="welcome-icon">✦</div>
+        <h2>Olá! Seja bem-vindo à <span>SERVIX</span></h2>
         <p>
-          Seja bem-vindo à SERVIX! Sou seu assistente virtual.
-          Estou aqui para ajudar com informações sobre a empresa,
-          serviços, tecnologia, atendimento e muito mais.
+          Sou o assistente virtual da SERVIX. Estou aqui para ajudar
+          você com informações, dúvidas e orientações.
         </p>
 
-      </div>
-
-      <div class="suggestions" id="suggestions">
-
-        <button class="suggestion" onclick="sendSuggestion('Gostaria de conhecer melhor a SERVIX.')">
-          <span class="emoji">🏢</span>
-          <strong>Conhecer a SERVIX</strong>
-          <small>Saiba mais sobre nossa empresa.</small>
-        </button>
-
-        <button class="suggestion" onclick="sendSuggestion('Quais serviços a SERVIX oferece?')">
-          <span class="emoji">🛠️</span>
-          <strong>Conhecer os serviços</strong>
-          <small>Veja as categorias de serviços.</small>
-        </button>
-
-        <button class="suggestion" onclick="sendSuggestion('Quero saber sobre tecnologia e inteligência artificial na SERVIX.')">
-          <span class="emoji">🤖</span>
-          <strong>Tecnologia e IA</strong>
-          <small>Conheça nossas soluções tecnológicas.</small>
-        </button>
-
-        <button class="suggestion" onclick="sendSuggestion('Como posso entrar em contato com a equipe SERVIX?')">
-          <span class="emoji">💬</span>
-          <strong>Falar com a equipe</strong>
-          <small>Encontre orientação para atendimento.</small>
-        </button>
-
-      </div>
-
-      <div class="messages" id="messages"></div>
-
-      <div class="composer-area">
-
-        <div class="composer">
-
-          <textarea
-            id="messageInput"
-            placeholder="Digite sua mensagem para o Assistente SERVIX..."
-            rows="1"
-            aria-label="Digite sua mensagem"
-          ></textarea>
-
-          <button class="send" id="sendButton" onclick="sendMessage()" aria-label="Enviar mensagem">
-            ➤
+        <div class="suggestions">
+          <button class="suggestion" onclick="askSuggestion('O que é a SERVIX?')">
+            <strong>🏢 Conheça a SERVIX</strong>
+            <small>O que é a nossa empresa?</small>
           </button>
 
+          <button class="suggestion" onclick="askSuggestion('Quais serviços a SERVIX apresenta?')">
+            <strong>🛠️ Serviços</strong>
+            <small>Conheça nossas categorias.</small>
+          </button>
+
+          <button class="suggestion" onclick="askSuggestion('Quais soluções de tecnologia a SERVIX oferece?')">
+            <strong>💻 Tecnologia</strong>
+            <small>Conheça nossas soluções.</small>
+          </button>
+
+          <button class="suggestion" onclick="askSuggestion('Como posso entrar em contato com a SERVIX?')">
+            <strong>💬 Atendimento</strong>
+            <small>Como falar com a equipe?</small>
+          </button>
         </div>
-
-        <p class="disclaimer">
-          O Assistente SERVIX utiliza inteligência artificial. Confira informações importantes com a equipe quando necessário.
-        </p>
-
       </div>
 
-    </section>
+    </div>
+  </section>
 
-  </main>
-
-</div>
+  <div class="composer-area">
+    <div class="composer">
+      <textarea id="messageInput" rows="1"
+        placeholder="Digite sua mensagem para a SERVIX..."></textarea>
+      <button class="send" id="sendButton" onclick="sendMessage()">➤</button>
+    </div>
+    <p class="disclaimer">Assistente virtual SERVIX • Tecnologia e inteligência artificial</p>
+  </div>
+</main>
 
 <script>
-/* =========================================
-   CONFIGURAÇÃO DA API
-   COLOQUE A URL REAL DO SEU SERVIÇO RENDER
-========================================= */
-
-const API_URL = "https://assistente-servix-api.onrender.com";
+const API_URL = "https://assistente-servix-api.onrender.com/assistente/chat";
 
 let historicoId = null;
-let enviando = false;
+let sending = false;
 
+const chatContent = document.getElementById("chatContent");
+const chatArea = document.getElementById("chatArea");
 const input = document.getElementById("messageInput");
-const messages = document.getElementById("messages");
-const welcome = document.getElementById("welcome");
-const suggestions = document.getElementById("suggestions");
 const sendButton = document.getElementById("sendButton");
-const statusText = document.getElementById("statusText");
+const welcome = document.getElementById("welcome");
 
-/* ENVIO PELO ENTER */
+function scrollBottom(){
+  chatArea.scrollTop = chatArea.scrollHeight;
+}
 
-input.addEventListener("keydown", function(event) {
-  if (event.key === "Enter" && !event.shiftKey) {
+function addMessage(text, type){
+  const message = document.createElement("div");
+  message.className = "message " + type;
+
+  if(type === "assistant"){
+    const avatar = document.createElement("div");
+    avatar.className = "avatar";
+    avatar.textContent = "S";
+    message.appendChild(avatar);
+  }
+
+  const bubble = document.createElement("div");
+  bubble.className = "bubble";
+  bubble.textContent = text;
+  message.appendChild(bubble);
+
+  chatContent.appendChild(message);
+  scrollBottom();
+}
+
+function showTyping(){
+  const typing = document.createElement("div");
+  typing.className = "typing";
+  typing.id = "typing";
+  typing.textContent = "Assistente SERVIX está digitando...";
+  chatContent.appendChild(typing);
+  scrollBottom();
+}
+
+function removeTyping(){
+  const typing = document.getElementById("typing");
+  if(typing) typing.remove();
+}
+
+async function sendMessage(){
+  const mensagem = input.value.trim();
+
+  if(!mensagem || sending) return;
+
+  if(welcome) welcome.style.display = "none";
+
+  addMessage(mensagem, "user");
+  input.value = "";
+  input.style.height = "42px";
+
+  sending = true;
+  sendButton.disabled = true;
+  showTyping();
+
+  try{
+    const response = await fetch(API_URL, {
+      method:"POST",
+      headers:{
+        "Content-Type":"application/json"
+      },
+      body:JSON.stringify({
+        mensagem:mensagem,
+        historicoId:historicoId,
+        perfil:"geral"
+      })
+    });
+
+    const data = await response.json().catch(() => ({}));
+
+    if(!response.ok){
+      throw new Error(data.erro || data.mensagem || `Erro HTTP ${response.status}`);
+    }
+
+    if(data.sucesso === false){
+      throw new Error(data.erro || "A API não conseguiu processar a mensagem.");
+    }
+
+    historicoId = data.historicoId || historicoId;
+
+    const resposta = data.resposta || data.assistente;
+
+    if(!resposta){
+      throw new Error("A API respondeu, mas não retornou o texto do assistente.");
+    }
+
+    removeTyping();
+    addMessage(resposta, "assistant");
+
+  }catch(error){
+    removeTyping();
+    console.error("Erro ao conversar com a API SERVIX:", error);
+
+    addMessage(
+      "Não consegui me conectar ao serviço neste momento. Tente novamente em alguns instantes.",
+      "assistant"
+    );
+  }finally{
+    sending = false;
+    sendButton.disabled = false;
+    input.focus();
+  }
+}
+
+function askSuggestion(text){
+  input.value = text;
+  sendMessage();
+}
+
+function newChat(){
+  historicoId = null;
+  chatContent.innerHTML = "";
+
+  const welcomeHTML = document.createElement("div");
+  welcomeHTML.className = "welcome";
+  welcomeHTML.id = "welcome";
+
+  welcomeHTML.innerHTML = `
+    <div class="welcome-icon">✦</div>
+    <h2>Olá! Seja bem-vindo à <span style="background:linear-gradient(90deg,#1D4ED8,#7C3AED,#EC4899);-webkit-background-clip:text;color:transparent">SERVIX</span></h2>
+    <p>Sou o assistente virtual da SERVIX. Como posso ajudar você?</p>
+    <div class="suggestions">
+      <button class="suggestion" onclick="askSuggestion('O que é a SERVIX?')"><strong>🏢 Conheça a SERVIX</strong><small>O que é a nossa empresa?</small></button>
+      <button class="suggestion" onclick="askSuggestion('Quais serviços a SERVIX apresenta?')"><strong>🛠️ Serviços</strong><small>Conheça nossas categorias.</small></button>
+      <button class="suggestion" onclick="askSuggestion('Quais soluções de tecnologia a SERVIX oferece?')"><strong>💻 Tecnologia</strong><small>Conheça nossas soluções.</small></button>
+      <button class="suggestion" onclick="askSuggestion('Como posso entrar em contato com a SERVIX?')"><strong>💬 Atendimento</strong><small>Como falar com a equipe?</small></button>
+    </div>
+  `;
+
+  chatContent.appendChild(welcomeHTML);
+  input.value = "";
+}
+
+input.addEventListener("keydown", function(event){
+  if(event.key === "Enter" && !event.shiftKey){
     event.preventDefault();
     sendMessage();
   }
 });
 
-/* AJUSTAR ALTURA DO CAMPO */
-
-input.addEventListener("input", function() {
-  this.style.height = "auto";
+input.addEventListener("input", function(){
+  this.style.height = "42px";
   this.style.height = Math.min(this.scrollHeight, 130) + "px";
 });
-
-/* SUGESTÕES */
-
-function sendSuggestion(text) {
-  input.value = text;
-  sendMessage();
-}
-
-/* NOVA CONVERSA */
-
-function newChat() {
-  historicoId = null;
-  messages.innerHTML = "";
-  welcome.style.display = "block";
-  suggestions.style.display = "grid";
-  input.value = "";
-  input.focus();
-}
-
-/* ADICIONAR MENSAGEM */
-
-function addMessage(text, type) {
-  const message = document.createElement("div");
-  message.className = "message " + type;
-
-  const avatar = document.createElement("div");
-  avatar.className = "avatar";
-  avatar.textContent = type === "user" ? "S" : "✦";
-
-  const bubble = document.createElement("div");
-  bubble.className = "bubble";
-
-  // Texto seguro: não interpreta HTML enviado pelo usuário ou pela IA.
-  bubble.textContent = text;
-
-  message.appendChild(avatar);
-  message.appendChild(bubble);
-
-  messages.appendChild(message);
-  messages.scrollTop = messages.scrollHeight;
-
-  return message;
-}
-
-/* INDICADOR DE DIGITAÇÃO */
-
-function showTyping() {
-  const typing = document.createElement("div");
-  typing.className = "typing";
-  typing.id = "typing";
-  typing.textContent = "✦ Assistente SERVIX está preparando uma resposta...";
-  messages.appendChild(typing);
-  messages.scrollTop = messages.scrollHeight;
-}
-
-function hideTyping() {
-  const typing = document.getElementById("typing");
-  if (typing) typing.remove();
-}
-
-/* ENVIAR MENSAGEM PARA A API */
-
-async function sendMessage() {
-
-  const mensagem = input.value.trim();
-
-  if (!mensagem || enviando) return;
-
-  if (API_URL.includes("SEU-ENDERECO")) {
-    alert("Configure primeiro a URL da sua API do Render no código.");
-    return;
-  }
-
-  enviando = true;
-  sendButton.disabled = true;
-  input.value = "";
-  input.style.height = "42px";
-
-  welcome.style.display = "none";
-  suggestions.style.display = "none";
-
-  addMessage(mensagem, "user");
-  showTyping();
-
-  statusText.textContent = "Respondendo...";
-
-  try {
-
-    const resposta = await fetch(API_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        mensagem: mensagem,
-        historicoId: historicoId,
-        perfil: "geral"
-      })
-    });
-
-    const dados = await resposta.json();
-
-    if (!resposta.ok) {
-      throw new Error(dados.erro || dados.mensagem || "Erro ao consultar o assistente.");
-    }
-
-    hideTyping();
-
-    if (!dados.resposta) {
-      throw new Error("A API não retornou uma resposta válida.");
-    }
-
-    if (dados.historicoId) {
-      historicoId = dados.historicoId;
-    }
-
-    addMessage(dados.resposta, "assistant");
-
-    statusText.textContent = "Assistente disponível";
-
-  } catch (erro) {
-
-    hideTyping();
-
-    addMessage(
-      "Desculpe, não consegui concluir sua solicitação agora. Verifique sua conexão e tente novamente. Se o problema continuar, entre em contato com a equipe SERVIX.",
-      "assistant"
-    );
-
-    console.error("Erro no Assistente SERVIX:", erro);
-    statusText.textContent = "Verifique a conexão";
-
-  } finally {
-
-    enviando = false;
-    sendButton.disabled = false;
-    input.focus();
-
-  }
-}
 </script>
 
 </body>
